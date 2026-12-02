@@ -1,6 +1,8 @@
 package com.example.multiplicationtable;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -18,6 +20,7 @@ public class LoginActivity extends AppCompatActivity {
     EditText etFstName;
     EditText etLstName;
     Button btnIntent;
+    SharedPreferences sharedPrefs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,14 +35,25 @@ public class LoginActivity extends AppCompatActivity {
         etFstName = findViewById(R.id.etFstName);
         etLstName = findViewById(R.id.etLstName);
         btnIntent = findViewById(R.id.btnIntent);
+        sharedPrefs = getSharedPreferences("myPrefs", Context.MODE_PRIVATE);
+        if(sharedPrefs.contains("first name")) {
+            etFstName.setText(sharedPrefs.getString("first name", ""));
+        }
 
+        if(sharedPrefs.contains("last name")) {
+            etLstName.setText(sharedPrefs.getString("last name", ""));
+        }
     }
 
 
     public void checkClicked(View view){
+        String firstName = etFstName.getText().toString();
+        String lastName = etLstName.getText().toString();
+        sharedPrefs.edit().putString("first name", firstName).apply();
+        sharedPrefs.edit().putString("last name", lastName).apply();
         Intent intent = new Intent(this, MainActivity.class);
-        intent.putExtra("first name", etFstName.getText().toString());
-        intent.putExtra("last name", etLstName.getText().toString());
+        intent.putExtra("first name", firstName);
+        intent.putExtra("last name", lastName);
         startActivity(intent);
     }
 
